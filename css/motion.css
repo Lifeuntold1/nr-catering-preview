@@ -1,0 +1,84 @@
+/* High-craft motion choreography for N&R Catering & Events v2.
+ * GPU transform + opacity only. Reduced-motion safe.
+ */
+@keyframes nr-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes nr-hero-drop {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes nr-step-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.marquee-track {
+  animation: nr-marquee 28s linear infinite;
+}
+
+.hero-stagger {
+  animation: nr-hero-drop var(--dur-enter) var(--ease-spring) both;
+}
+
+.hero-stagger--1 { animation-delay: 40ms; }
+.hero-stagger--2 { animation-delay: 120ms; }
+.hero-stagger--3 { animation-delay: 200ms; }
+.hero-stagger--4 { animation-delay: 280ms; }
+
+.wizard-step.is-entering {
+  animation: nr-step-in var(--dur-swap) var(--ease-spring) both;
+}
+
+.js-motion [data-drop] {
+  opacity: 0;
+  transform: translateY(34px) scale(0.97);
+  transition: opacity 740ms var(--ease-spring), transform 740ms var(--ease-spring);
+  transition-delay: var(--delay, 0ms);
+}
+
+.js-motion [data-drop].is-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.js-motion .table-line {
+  transform: scaleX(0);
+  transition: transform 900ms var(--ease-spring);
+}
+
+.js-motion .is-in .table-line {
+  transform: scaleX(1);
+}
+
+.tilt-card {
+  transition: transform 280ms var(--ease-out);
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js-motion [data-drop] { opacity: 1; transform: none; }
+  .js-motion .table-line { transform: none; }
+}

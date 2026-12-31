@@ -1,0 +1,54 @@
+/* N&R Catering & Events v2 design tokens
+ * Direction C: Editorial Luxury / Warm Table
+ * Floating island nav, double-bezel gallery frames, spring-curve motion.
+ */
+:root {
+  --ink: #20110a;
+  --brown-950: #1f1009;
+  --brown-900: #361e13;
+  --brown-700: #542f1e;
+  --rust-600: #a84a24;
+  --rust-700: #873718;
+  --gold-500: #c49a3f;
+  --gold-300: #f0d797;
+  --cream-50: #fcf7f0;
+  --cream-100: #f3e8d7;
+  --cream-200: #e5d5bc;
+  --white: #ffffff;
+  --muted: #4b3629;
+  --success: #2a6339;
+  --success-bg: #edf6ef;
+  --error: #b3261e;
+  --error-bg: #fdf1f0;
+  --focus: #1a5fb4;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Plus Jakarta Sans", "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --radius-shell: 28px;
+  --radius-core: 22px;
+  --radius-img: 18px;
+  --radius-input: 14px;
+  --radius-pill: 999px;
+
+  --shadow-warm: 0 24px 60px -24px rgba(54, 30, 19, 0.24), 0 8px 20px -10px rgba(54, 30, 19, 0.1);
+  --shadow-soft: 0 12px 30px -16px rgba(54, 30, 19, 0.18);
+  --shadow-island: 0 14px 36px -14px rgba(35, 18, 11, 0.25), 0 2px 8px rgba(35, 18, 11, 0.08);
+
+  --container: 1220px;
+  --section-pad-y: 72px;
+
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-press: 150ms;
+  --dur-swap: 320ms;
+  --dur-enter: 780ms;
+
+  color-scheme: light;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --section-pad-y: 112px;
+  }
+}
